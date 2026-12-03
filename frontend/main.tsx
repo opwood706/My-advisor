@@ -87,7 +87,7 @@ function App() {
         <label htmlFor="question">질문</label>
         <input
           id="question"
-          placeholder="한국 수도는 어디야?"
+          placeholder="지구는 몇번째 행성이야?"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           required

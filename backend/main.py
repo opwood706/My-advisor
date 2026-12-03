@@ -12,19 +12,28 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-CAPITALS = {
-    "한국": "서울",
-    "대한민국": "서울",
-    "미국": "워싱턴 D.C.",
-    "일본": "도쿄",
-    "중국": "베이징",
+planets = {
+    "수성": 1,
+    "금성": 2,
+    "지구": 3,
+    "화성": 4,
+    "목성": 5,
+    "토성": 6,
+    "천왕성": 7,
+    "해왕성": 8
 }
 
-# '한국 수도는 어디야?'와 같은 짧은 질문 형식만 받습니다.
-CAPITAL_QUESTION = re.compile(
-    r"(대한민국|한국|미국|일본|중국)(?:\s*의)?\s*수도"
-    r"(?:\s*[는가])?\s*(?:어디(?:야|예요|인가요|입니까|인지\s*알려\s*줘)?|"
-    r"뭐(?:야|예요|죠)?|알려\s*줘)?\s*[?!.]*"
+# '지구는 몇번째 행성이야?'와 같은 짧은 질문 형식만 받습니다.
+
+
+PLANET_QUESTION = re.compile(
+    r"^\s*"
+    r"(수성|금성|지구|화성|목성|토성|천왕성|해왕성)"
+    r"(?:\s*(?:는|은))?\s*"
+    r"몇\s*번째"
+    r"(?:\s*행성)?\s*"
+    r"(?:이야|예요|인가요|입니까|인지(?:\s*알려\s*줘)?|알려\s*줘)?"
+    r"\s*[?？]?\s*$"
 )
 
 
@@ -34,9 +43,10 @@ class Question(BaseModel):
 
 @app.post("/chat")
 def chat(data: Question):
-    match = CAPITAL_QUESTION.fullmatch(data.question.strip())
+    match = PLANET_QUESTION.fullmatch(data.question.strip())
     if match:
-        country = match.group(1)
-        return {"answer": f"{CAPITALS[country]}입니다."}
+        planet = match.group(1)
+        return {"answer": f"{planets[planet]}번째 행성입니다."}
+    
 
     return {"answer": "해당 정보가 없습니다."}
